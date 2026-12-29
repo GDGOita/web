@@ -14,6 +14,7 @@ export const SITE = {
   xHandle: '@gdgoita',
   links: {
     x: 'https://x.com/gdgoita',
+    discord: 'https://discord.gg/KTXZUSRSws',
     connpass: 'https://gdg-oita.connpass.com/',
     bevy: 'https://gdg.community.dev/gdg-oita/',
     github: 'https://github.com/GDGOita/web',

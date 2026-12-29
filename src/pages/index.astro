@@ -159,6 +159,14 @@ const topics = [
                 >
                   X ({SITE.xHandle})
                 </a>
+                <a
+                  class="btn btn-green"
+                  href={SITE.links.discord}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Discord
+                </a>
               </div>
             </div>
           </div>
@@ -274,6 +282,18 @@ const topics = [
           <h3>gdg.community.dev/gdg-oita</h3>
           <p>Google Developer Groups の公式チャプターページ。公式イベント開催時は Bevy での参加登録もお願いしています。</p>
           <span class="connect-arrow">公式ページを開く ↗</span>
+        </a>
+
+        <a
+          class="card card-interactive connect-card connect-discord"
+          href={SITE.links.discord}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="pill pill-green pill-round">Discord</span>
+          <h3>コミュニティチャット</h3>
+          <p>参加者同士の情報交換や質問、イベントの感想、LT相談など気軽に交流できるサーバーです。</p>
+          <span class="connect-arrow">Discord に参加する ↗</span>
         </a>
       </div>
 
@@ -574,7 +594,7 @@ const topics = [
   /* Connect */
   .connect-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: 1.25rem;
   }
 

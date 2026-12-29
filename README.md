@@ -5,6 +5,7 @@
 
 - サイトURL: https://gdg.oitan.jp/
 - X: https://x.com/gdgoita (`#GDGOita`)
+- Discord: https://discord.gg/KTXZUSRSws
 - connpass: https://gdg-oita.connpass.com/
 - GDG 公式（Bevy）: https://gdg.community.dev/gdg-oita/
 
