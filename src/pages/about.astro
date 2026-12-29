@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import heroIllustration from '../assets/oita-gdg-illustration.png';
+import { SITE } from '../lib/events';
+---
+
+<BaseLayout
+  title="GDG Oita とは"
+  description="大分県を中心に活動する開発者コミュニティ GDG Oita（Google Developer Group Oita）の紹介、扱う技術テーマ、参加方法、行動規範、免責事項。"
+>
+  <section class="about-hero">
+    <div class="container-narrow">
+      <span class="section-eyebrow">About Us</span>
+      <h1 class="about-title">GDG <span class="rainbow-underline">Oita</span> とは</h1>
+      <p class="about-lead">
+        <strong>GDG Oita（Google Developer Group Oita）</strong>は、大分県を中心に活動する開発者コミュニティです。Google が支援する世界規模のコミュニティプログラム <strong>Google Developer Groups（GDG）</strong> のローカルチャプターとして、Google の最新テクノロジーや開発ノウハウに興味を持つエンジニア・デザイナー・クリエイター・学生が集まり、楽しく学び合い、つながる場をつくっています。
+      </p>
+
+      <div class="card-framed about-visual">
+        <Image
+          src={heroIllustration}
+          alt="由布岳・温泉・かぼす・しいたけと GDG マークのイラスト"
+          width={640}
+          height={480}
+          fetchpriority="high"
+          class="about-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact">
+    <div class="container-narrow about-sections">
+      <div class="card about-block">
+        <h2>扱う主な技術・テーマ</h2>
+        <div class="theme-list">
+          <div class="theme-item">
+            <span class="pill pill-blue">AI / ML</span>
+            <p>Gemini API、生成AI活用、エージェント開発 など</p>
+          </div>
+          <div class="theme-item">
+            <span class="pill pill-green">Android / Mobile / XR</span>
+            <p>Android、Kotlin、Jetpack Compose、Android XR、Flutter など</p>
+          </div>
+          <div class="theme-item">
+            <span class="pill pill-yellow">Cloud / Backend</span>
+            <p>Google Cloud、Firebase、Data / Analytics など</p>
+          </div>
+          <div class="theme-item">
+            <span class="pill pill-red">Web</span>
+            <p>モダン Web 技術、Chrome、Web AI など</p>
+          </div>
+        </div>
+        <p class="about-note">
+          ※ Google の技術に限らず、開発全般の知見や最近の技術トレンド・ものづくり体験のシェアも大歓迎です！
+        </p>
+      </div>
+
+      <div class="card about-block">
+        <h2>主な活動内容</h2>
+        <ul class="about-list">
+          <li><strong>勉強会・LT（ライトニングトーク）大会</strong>：現場の知見や最新技術のキャッチアップを気軽にシェア</li>
+          <li><strong>ハンズオン・実機お触り会</strong>：新しいフレームワークや AI・XR デバイスなどを実際に動かしてみる体験型イベント</li>
+          <li><strong>もくもく会・交流会</strong>：個人開発や学習を進めながら、大分の技術仲間とゆるく交流</li>
+          <li><strong>グローバル連動イベント</strong>：Google I/O Extended や DevFest などの季節・大型コミュニティイベント</li>
+          <li><strong>地域連携</strong>：九州圏内の他チャプター（GDG Kyushu など）や地元コミュニティとのコラボ企画</li>
+        </ul>
+      </div>
+
+      <div class="card about-block">
+        <h2>こんな方におすすめ！</h2>
+        <ul class="about-list">
+          <li>Google の最新技術（Gemini / Android / Cloud / Web / Flutter など）に興味がある方</li>
+          <li>大分県内でエンジニア・デザイナー・学生など技術仲間とつながりたい方</li>
+          <li>最新ガジェットや AI ツールを実際に触って試してみたい方</li>
+          <li>「まずは話を聞くだけ」「はじめて勉強会に参加する」という初心者・学生の方も大歓迎です！</li>
+        </ul>
+      </div>
+
+      <div class="card about-block">
+        <h2>開催場所・参加方法</h2>
+        <p>
+          大分市内（電脳ラボ 等）でのオフライン開催を中心に、オンライン・ハイブリッド開催も随時実施しています（※会場は各イベントページをご確認ください）。
+        </p>
+        <p>
+          GDG 公式イベントとして開催する回では、<strong>connpass</strong> に加えて <strong>GDG 公式ページ（Bevy）</strong> での参加登録をあわせてお願いする場合があります。
+        </p>
+        <div class="about-links">
+          <a class="btn btn-primary btn-sm" href={SITE.links.connpass} target="_blank" rel="noopener noreferrer">
+            connpass グループ ↗
+          </a>
+          <a class="btn btn-yellow btn-sm" href={SITE.links.bevy} target="_blank" rel="noopener noreferrer">
+            GDG 公式（Bevy）↗
+          </a>
+          <a class="btn btn-dark btn-sm" href={SITE.links.x} target="_blank" rel="noopener noreferrer">
+            X ({SITE.xHandle}) ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="card about-block about-coc">
+        <h2>行動規範（Code of Conduct）</h2>
+        <p>
+          GDG Oita のすべてのイベント・コミュニティ活動は、年齢・性別・経験・立場を問わず、誰もが安心して学び・交流できる場を目指しています。ご参加にあたっては以下をご一読ください。
+        </p>
+        <a class="about-ext-link" href={SITE.links.coc} target="_blank" rel="noopener noreferrer">
+          Google Developer Communities Code of Conduct ↗
+        </a>
+      </div>
+
+      <div class="card about-block about-disclaimer">
+        <h2>免責事項（Disclaimer）</h2>
+        <p>
+          GDG Oita は独立した開発者コミュニティグループであり、当グループでの活動内容や発信される見解は、Google 社の公式見解や方針を代表するものではありません。GDG プログラムの詳細は <a href={SITE.links.gdgProgram} target="_blank" rel="noopener noreferrer">{SITE.links.gdgProgram}</a> をご覧ください。
+        </p>
+        <p class="en-text">
+          Disclaimer: GDG Oita is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation. To learn more about the GDG program, visit {SITE.links.gdgProgram}.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
+  }
+
+  .about-title {
+    margin-block-start: 0.85rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 900;
+  }
+
+  .about-lead {
+    margin-block-start: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--color-muted);
+  }
+
+  .about-visual {
+    margin-block-start: 2rem;
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+    display: flex;
+    justify-content: center;
+    background: var(--color-surface);
+  }
+
+  .about-img {
+    max-inline-size: 460px;
+    inline-size: 100%;
+    block-size: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .section-compact {
+    padding-block: 1rem 4rem;
+  }
+
+  .about-sections {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .about-block {
+    padding: clamp(1.35rem, 3.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .about-block h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    padding-block-end: 0.45rem;
+    border-block-end: 2.5px solid var(--color-ink);
+  }
+
+  .about-block p {
+    font-size: 0.96rem;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+
+  .about-block a:not(.btn) {
+    color: var(--color-google-blue-dark);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .theme-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .theme-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .theme-item p {
+    margin: 0;
+  }
+
+  .about-note {
+    font-size: 0.88rem !important;
+    color: var(--color-subtle) !important;
+  }
+
+  .about-list {
+    padding-inline-start: 1.35rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .about-coc {
+    background: var(--color-pastel-yellow);
+  }
+
+  .about-coc p {
+    color: var(--color-ink);
+  }
+
+  .about-ext-link {
+    align-self: flex-start;
+  }
+
+  .about-disclaimer {
+    background: var(--color-bg);
+  }
+
+  .en-text {
+    font-size: 0.85rem !important;
+    color: var(--color-subtle) !important;
+    font-style: italic;
+  }
+</style>

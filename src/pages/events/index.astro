@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getPublishedEvents, isUpcomingEvent, SITE } from '../../lib/events';
+
+const allEvents = await getPublishedEvents();
+const upcomingEvents = allEvents.filter((event) => isUpcomingEvent(event)).reverse();
+const pastEvents = allEvents.filter((event) => !isUpcomingEvent(event));
+---
+
+<BaseLayout
+  title="イベント・活動履歴"
+  description="GDG Oita の開催予定イベントおよび過去の勉強会・ハンズオン・交流会の活動履歴一覧です。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">Events &amp; Archive</span>
+      <h1 class="page-title">イベント・<span class="rainbow-underline">活動履歴</span></h1>
+      <p class="page-lead">
+        これまで開催した勉強会・ハンズオン・実機お触り会・交流会の記録と、今後の開催予定をまとめています。参加登録は connpass および GDG 公式（Bevy）から受け付けています。
+      </p>
+      <div class="page-hero-actions">
+        <a class="btn btn-primary btn-sm" href={SITE.links.connpass} target="_blank" rel="noopener noreferrer">
+          connpass で見る ↗
+        </a>
+        <a class="btn btn-sm" href={SITE.links.bevy} target="_blank" rel="noopener noreferrer">
+          GDG 公式 (Bevy) ↗
+        </a>
+        <a class="btn btn-yellow btn-sm" href="/rss.xml">RSS フィード</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">Upcoming</span>
+          <h2 class="section-title">開催予定のイベント</h2>
+        </div>
+      </div>
+
+      {
+        upcomingEvents.length > 0 ? (
+          <div class="events-grid">
+            {upcomingEvents.map((event) => (
+              <EventCard event={event} eager />
+            ))}
+          </div>
+        ) : (
+          <div class="card empty-box">
+            <span class="pill pill-round pill-yellow">COMING SOON</span>
+            <p>
+              現在募集中のイベントはありません。次回企画のお知らせは
+              <a href={SITE.links.x} target="_blank" rel="noopener noreferrer">X ({SITE.xHandle})</a> /
+              <a href={SITE.links.connpass} target="_blank" rel="noopener noreferrer">connpass</a> /
+              <a href={SITE.links.bevy} target="_blank" rel="noopener noreferrer">GDG 公式（Bevy）</a>
+              でお知らせします。
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">Past Events ({pastEvents.length})</span>
+          <h2 class="section-title">開催済みのイベント</h2>
+        </div>
+      </div>
+
+      {
+        pastEvents.length > 0 ? (
+          <div class:list={['events-grid', pastEvents.length === 1 && 'events-grid-single']}>
+            {pastEvents.map((event, idx) => (
+              <EventCard
+                event={event}
+                eager={upcomingEvents.length === 0 && idx < 2}
+                featured={pastEvents.length === 1}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="card empty-box">
+            <p>まだ開催履歴はありません。</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
+  }
+
+  .page-title {
+    margin-block-start: 0.85rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 900;
+  }
+
+  .page-lead {
+    margin-block-start: 0.9rem;
+    max-inline-size: 62ch;
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  .page-hero-actions {
+    margin-block-start: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .section-tight {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .events-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .empty-box {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .empty-box p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .empty-box a {
+    color: var(--color-google-blue-dark);
+    font-weight: 800;
+  }
+</style>

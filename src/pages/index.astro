@@ -1,0 +1,657 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GdgBracket from '../components/GdgBracket.astro';
+import Sparkles from '../components/Sparkles.astro';
+import EventCard from '../components/EventCard.astro';
+import heroIllustration from '../assets/oita-gdg-illustration.png';
+import { getPublishedEvents, isUpcomingEvent, SITE } from '../lib/events';
+
+const allEvents = await getPublishedEvents();
+const upcomingEvents = allEvents.filter((event) => isUpcomingEvent(event)).reverse();
+const pastEvents = allEvents.filter((event) => !isUpcomingEvent(event)).slice(0, 6);
+
+const topics = [
+  {
+    label: 'AI / Gemini',
+    color: 'pill-blue',
+    desc: 'Gemini API、生成AI活用、エージェント開発など最新の AI 技術を実践ベースで学びます。',
+  },
+  {
+    label: 'Android / XR',
+    color: 'pill-green',
+    desc: 'Android、Kotlin、Jetpack Compose、Android XR などモバイル・空間コンピューティングを深掘り。',
+  },
+  {
+    label: 'Cloud',
+    color: 'pill-yellow',
+    desc: 'Google Cloud、Firebase、データ活用・運用基盤の設計やハンズオンを実施します。',
+  },
+  {
+    label: 'Web / Flutter',
+    color: 'pill-red',
+    desc: 'モダン Web 技術、Chrome、Web AI、Flutter によるクロスプラットフォーム開発をシェアします。',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="deco deco-tl" aria-hidden="true"></div>
+    <div class="deco deco-tr" aria-hidden="true"></div>
+    <div class="deco deco-bl" aria-hidden="true"></div>
+    <div class="deco deco-br" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-brand-row">
+          <div class="gdg-lockup">
+            <GdgBracket width={26} height={15} />
+            <span>Google Developer Group</span>
+          </div>
+          <span class="location-badge">OITA · JAPAN</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span>GDG</span>
+          <span class="rainbow-underline">Oita</span>
+        </h1>
+
+        <p class="hero-tagline">
+          大分から、Google技術でつながる開発者コミュニティ
+        </p>
+
+        <p class="hero-lead">
+          エンジニア・デザイナー・クリエイター・学生が集まり、勉強会やハンズオン、実機お触り会、LT大会を通じて楽しく学び合う場所です。
+        </p>
+
+        <div class="hero-pills" aria-label="主な技術テーマ">
+          <span class="pill pill-blue">AI / Gemini</span>
+          <span class="pill pill-green">Android / XR</span>
+          <span class="pill pill-yellow">Cloud</span>
+          <span class="pill pill-red">Web / Flutter</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#events">イベントを見る</a>
+          <a
+            class="btn btn-yellow"
+            href={SITE.links.connpass}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            connpass ↗
+          </a>
+          <a
+            class="btn"
+            href={SITE.links.bevy}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GDG 公式 (Bevy) ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame-wrap">
+          <Sparkles variant="star-yellow" size={40} class="hero-sparkle-tr" />
+          <Sparkles variant="burst-green" size={34} class="hero-sparkle-bl" />
+          <Sparkles variant="star-red" size={24} class="hero-sparkle-tl" />
+          <div class="card-framed hero-card">
+            <Image
+              src={heroIllustration}
+              alt="由布岳・温泉・かぼす・しいたけと Google Developer Group のマークを組み合わせた GDG Oita キービジュアル"
+              width={640}
+              height={480}
+              fetchpriority="high"
+              class="hero-img"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events Section -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">Upcoming Events</span>
+          <h2 class="section-title">開催予定のイベント</h2>
+        </div>
+        <a class="btn btn-sm" href="/events/">すべてのイベント →</a>
+      </div>
+
+      {
+        upcomingEvents.length > 0 ? (
+          <div class="events-grid">
+            {upcomingEvents.map((event) => (
+              <EventCard event={event} />
+            ))}
+          </div>
+        ) : (
+          <div class="card-framed upcoming-empty">
+            <div class="upcoming-empty-inner">
+              <div class="upcoming-empty-text">
+                <span class="pill pill-round pill-yellow">COMING SOON</span>
+                <h3>次回イベントを企画中です</h3>
+                <p>
+                  新しい勉強会・ハンズオン・交流会の告知は、connpass・GDG 公式（Bevy）・X（{SITE.xHandle}）でお知らせします。ぜひフォローして最新情報を受け取ってください。
+                </p>
+              </div>
+              <div class="upcoming-empty-actions">
+                <a
+                  class="btn btn-primary"
+                  href={SITE.links.connpass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  connpass でフォロー
+                </a>
+                <a
+                  class="btn btn-dark"
+                  href={SITE.links.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  X ({SITE.xHandle})
+                </a>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Past Events / Activity History Section -->
+  {
+    pastEvents.length > 0 && (
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-eyebrow">Activity History</span>
+              <h2 class="section-title">活動履歴・開催レポート</h2>
+            </div>
+            <a class="btn btn-sm" href="/events/">一覧を見る →</a>
+          </div>
+
+          <div class:list={['events-grid', pastEvents.length === 1 && 'events-grid-single']}>
+            {pastEvents.map((event) => (
+              <EventCard event={event} featured={pastEvents.length === 1} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Topics / Community Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">Topics &amp; Activities</span>
+          <h2 class="section-title">扱う技術と活動スタイル</h2>
+        </div>
+        <a class="btn btn-sm" href="/about/">GDG Oita について詳しく →</a>
+      </div>
+
+      <div class="topics-grid">
+        {
+          topics.map((topic) => (
+            <div class="card topic-card">
+              <span class:list={['pill', topic.color]}>{topic.label}</span>
+              <p>{topic.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="card activity-strip">
+        <div class="activity-strip-item">
+          <strong>勉強会・LT大会</strong>
+          <span>現場の知見や最新トレンドを気軽にシェア</span>
+        </div>
+        <div class="activity-strip-item">
+          <strong>ハンズオン・実機体験</strong>
+          <span>AI や XR デバイスを実際に触って試す</span>
+        </div>
+        <div class="activity-strip-item">
+          <strong>交流・地域連携</strong>
+          <span>大分の仲間や九州圏チャプターとつながる</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect / SNS Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">Connect</span>
+          <h2 class="section-title">最新情報・コミュニティに参加する</h2>
+        </div>
+      </div>
+
+      <div class="connect-grid">
+        <a
+          class="card card-interactive connect-card connect-x"
+          href={SITE.links.x}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="pill pill-dark pill-round">X（旧Twitter）</span>
+          <h3>{SITE.xHandle}</h3>
+          <p>イベント告知・当日の様子・コミュニティのお知らせを随時発信中。ハッシュタグ {SITE.hashtag} で投稿もお待ちしています。</p>
+          <span class="connect-arrow">X をフォローする ↗</span>
+        </a>
+
+        <a
+          class="card card-interactive connect-card connect-connpass"
+          href={SITE.links.connpass}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="pill pill-red pill-round">connpass</span>
+          <h3>GDG Oita グループ</h3>
+          <p>日本国内向けイベントの参加申込・タイムテーブル・開催履歴はこちらで管理しています。</p>
+          <span class="connect-arrow">connpass を開く ↗</span>
+        </a>
+
+        <a
+          class="card card-interactive connect-card connect-bevy"
+          href={SITE.links.bevy}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="pill pill-blue pill-round">GDG 公式（Bevy）</span>
+          <h3>gdg.community.dev/gdg-oita</h3>
+          <p>Google Developer Groups の公式チャプターページ。公式イベント開催時は Bevy での参加登録もお願いしています。</p>
+          <span class="connect-arrow">公式ページを開く ↗</span>
+        </a>
+      </div>
+
+      <div class="rss-row">
+        <span>更新通知を RSS リーダーで受け取る：</span>
+        <a class="pill pill-yellow pill-round rss-pill" href="/rss.xml">RSS フィード (/rss.xml)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(2.5rem, 6vw, 4.75rem);
+    overflow: hidden;
+  }
+
+  .deco {
+    position: absolute;
+    border: var(--border-lg);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deco-tl {
+    inline-size: 130px;
+    block-size: 130px;
+    border-radius: 50%;
+    background: var(--color-pastel-blue);
+    inset-block-start: -55px;
+    inset-inline-start: -45px;
+  }
+
+  .deco-tr {
+    inline-size: 130px;
+    block-size: 56px;
+    border-radius: var(--radius-pill);
+    background: var(--color-pastel-yellow);
+    inset-block-start: -22px;
+    inset-inline-end: 18%;
+    transform: rotate(-7deg);
+  }
+
+  .deco-bl {
+    inline-size: 110px;
+    block-size: 46px;
+    border-radius: var(--radius-pill);
+    background: var(--color-pastel-green);
+    inset-block-end: -20px;
+    inset-inline-start: 12%;
+    transform: rotate(7deg);
+  }
+
+  .deco-br {
+    inline-size: 120px;
+    block-size: 120px;
+    border-radius: 26px;
+    background: var(--color-pastel-red);
+    inset-block-end: -60px;
+    inset-inline-end: -42px;
+    transform: rotate(18deg);
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 3.75rem);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .hero-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .gdg-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.95rem 0.35rem 0.7rem;
+    box-shadow: var(--shadow-xs);
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-pastel-yellow);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.85rem;
+    box-shadow: var(--shadow-xs);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 7vw, 4.75rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.22em;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    color: var(--color-muted);
+    max-inline-size: 52ch;
+    line-height: 1.75;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-block-start: 0.35rem;
+  }
+
+  /* Hero visual card */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-frame-wrap {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 470px;
+  }
+
+  .hero-card {
+    padding: clamp(0.85rem, 2vw, 1.35rem);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transform: scale(1.06);
+  }
+
+  :global(.hero-sparkle-tr) {
+    position: absolute;
+    inset-block-start: -18px;
+    inset-inline-end: -14px;
+    z-index: 3;
+  }
+
+  :global(.hero-sparkle-bl) {
+    position: absolute;
+    inset-block-end: -14px;
+    inset-inline-start: -14px;
+    z-index: 3;
+  }
+
+  :global(.hero-sparkle-tl) {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: -16px;
+    z-index: 3;
+  }
+
+  /* Events */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .events-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .upcoming-empty {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .upcoming-empty-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .upcoming-empty-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    max-inline-size: 56ch;
+  }
+
+  .upcoming-empty-text h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+    font-weight: 900;
+  }
+
+  .upcoming-empty-text p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .upcoming-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Topics */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1.15rem;
+  }
+
+  .topic-card {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .topic-card p {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .activity-strip {
+    margin-block-start: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem 1.5rem;
+    background: var(--color-pastel-yellow);
+  }
+
+  .activity-strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .activity-strip-item strong {
+    font-size: 0.98rem;
+    font-weight: 900;
+  }
+
+  .activity-strip-item span {
+    font-size: 0.86rem;
+    color: var(--color-ink);
+  }
+
+  /* Connect */
+  .connect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .connect-card {
+    padding: 1.5rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .connect-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    word-break: break-word;
+  }
+
+  .connect-card p {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .connect-arrow {
+    margin-block-start: auto;
+    padding-block-start: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-google-blue-dark);
+  }
+
+  .rss-row {
+    margin-block-start: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .rss-pill {
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      order: -1;
+    }
+
+    .hero-frame-wrap {
+      max-inline-size: 380px;
+    }
+
+    :global(.hero-sparkle-tr) {
+      inset-inline-end: -8px;
+      inset-block-start: -14px;
+    }
+
+    :global(.hero-sparkle-bl) {
+      inset-inline-start: -8px;
+      inset-block-end: -10px;
+    }
+
+    :global(.hero-sparkle-tl) {
+      inset-inline-start: -8px;
+    }
+
+    .deco-tr,
+    .deco-bl {
+      display: none;
+    }
+  }
+</style>

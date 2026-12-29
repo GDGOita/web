@@ -1,0 +1,152 @@
+---
+import GdgBracket from './GdgBracket.astro';
+import { SITE } from '../lib/events';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/">
+          <GdgBracket width={28} height={16} />
+          <span>GDG <span class="footer-logo-oita">Oita</span></span>
+        </a>
+        <p class="footer-desc">
+          大分県を中心に活動する Google Developer Groups コミュニティ。AI / Gemini・Android / XR・Cloud・Web などをテーマに、勉強会・ハンズオン・交流会を開催しています。
+        </p>
+        <div class="footer-hashtags">
+          <span class="pill pill-round pill-yellow">{SITE.hashtag}</span>
+          <span class="pill pill-round pill-blue">OITA · JAPAN</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>サイト</h2>
+        <ul>
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/events/">イベント・活動履歴</a></li>
+          <li><a href="/about/">GDG Oita とは</a></li>
+          <li><a href="/rss.xml">RSS フィード</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>コミュニティ</h2>
+        <ul>
+          <li><a href={SITE.links.x} target="_blank" rel="noopener noreferrer">X ({SITE.xHandle})</a></li>
+          <li><a href={SITE.links.connpass} target="_blank" rel="noopener noreferrer">connpass グループ</a></li>
+          <li><a href={SITE.links.bevy} target="_blank" rel="noopener noreferrer">GDG 公式（Bevy）</a></li>
+          <li><a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub（GDGOita/web）</a></li>
+          <li><a href={SITE.links.coc} target="_blank" rel="noopener noreferrer">行動規範（Code of Conduct）</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">
+        GDG Oita は独立した開発者コミュニティグループであり、当サイトでの活動内容や発信される見解は Google 社の公式見解や方針を代表するものではありません。GDG プログラムの詳細は
+        <a href={SITE.links.gdgProgram} target="_blank" rel="noopener noreferrer">gdg.community.dev</a> をご覧ください。
+      </p>
+      <p class="footer-disclaimer-en">
+        Disclaimer: GDG Oita is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: 2rem;
+    background: var(--color-surface);
+    border-block-start: var(--border-lg);
+    padding-block: 2.75rem 2.25rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    grid-column: span 1;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .footer-logo-oita {
+    color: var(--color-google-blue);
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    max-inline-size: 40ch;
+  }
+
+  .footer-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .footer-col h2 {
+    font-size: 0.95rem;
+    font-weight: 900;
+    margin-block-end: 0.85rem;
+    display: inline-block;
+    padding-block-end: 0.25rem;
+    border-block-end: 2.5px solid var(--color-ink);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: var(--color-google-blue-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-bottom {
+    margin-block-start: 2.25rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1.5px dashed var(--color-dot);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .footer-disclaimer,
+  .footer-disclaimer-en {
+    font-size: 0.8rem;
+    color: var(--color-subtle);
+    line-height: 1.6;
+  }
+
+  .footer-disclaimer a {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+</style>

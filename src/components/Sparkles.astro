@@ -1,0 +1,39 @@
+---
+interface Props {
+  variant: 'star-yellow' | 'star-red' | 'star-blue' | 'burst-green';
+  size?: number;
+  class?: string;
+}
+
+const { variant, size = 28, class: className } = Astro.props;
+const starColor =
+  variant === 'star-yellow'
+    ? '#FBBC04'
+    : variant === 'star-red'
+      ? '#EA4335'
+      : '#4285F4';
+---
+
+{
+  variant === 'burst-green' ? (
+    <svg width={size} height={size} viewBox="0 0 36 36" fill="none" class={className} aria-hidden="true">
+      <circle cx="18" cy="18" r="14" fill="#34A853" stroke="#1E1E1E" stroke-width="2.5"></circle>
+      <path
+        d="M18 9V27M9 18H27M12 12L24 24M24 12L12 24"
+        stroke="#FFFFFF"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+  ) : (
+    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" class={className} aria-hidden="true">
+      <path
+        d="M22 2L26.5 17.5L42 22L26.5 26.5L22 42L17.5 26.5L2 22L17.5 17.5L22 2Z"
+        fill={starColor}
+        stroke="#1E1E1E"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  )
+}

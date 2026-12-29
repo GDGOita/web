@@ -1,0 +1,50 @@
+:root {
+  /* Core surfaces & ink (matched to GDG Oita key visual) */
+  --color-bg: #f8f9fa;
+  --color-dot: #d0d7de;
+  --color-surface: #ffffff;
+  --color-ink: #1e1e1e;
+  --color-muted: #3c4043;
+  --color-subtle: #5f6368;
+
+  /* Google brand colors */
+  --color-google-blue: #4285f4;
+  --color-google-blue-dark: #1a56c4;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc04;
+  --color-google-green: #34a853;
+
+  /* Pastel DevFest / key-visual tints */
+  --color-pastel-blue: #c3ecf6;
+  --color-pastel-green: #ccf6c5;
+  --color-pastel-yellow: #ffe7a5;
+  --color-pastel-red: #f8d8d8;
+
+  /* Borders & hard neo-brutalist shadows */
+  --border-width: 2px;
+  --border-width-lg: 2.5px;
+  --border: var(--border-width) solid var(--color-ink);
+  --border-lg: var(--border-width-lg) solid var(--color-ink);
+  --shadow-xs: 2px 2px 0 var(--color-ink);
+  --shadow-sm: 3px 3px 0 var(--color-ink);
+  --shadow-md: 4px 4px 0 var(--color-ink);
+  --shadow-lg: 6px 6px 0 var(--color-ink);
+  --shadow-xl: 8px 8px 0 var(--color-ink);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1120px;
+  --container-narrow: 860px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --accent-bar-height: 5px;
+}

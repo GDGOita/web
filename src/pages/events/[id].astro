@@ -1,0 +1,388 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatEventDateTimeRange,
+  getPillColorClass,
+  isUpcomingEvent,
+  SITE,
+} from '../../lib/events';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', ({ data }) => !data.draft);
+  return events.map((event) => ({
+    params: { id: event.id },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+const upcoming = isUpcomingEvent(event);
+const pageUrl = new URL(`/events/${event.id}/`, SITE.url).href;
+const ogImage = event.data.ogImage ?? SITE.defaultOgImage;
+
+const shareText = `${event.data.title} | ${SITE.name} ${event.data.hashtags.join(' ')}`;
+const xShareUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+
+const startDateIso = event.data.startTime
+  ? `${event.data.date.toISOString().slice(0, 10)}T${event.data.startTime}:00+09:00`
+  : event.data.date.toISOString().slice(0, 10);
+
+const eventJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.data.title,
+  description: event.data.description,
+  startDate: startDateIso,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  image: [new URL(ogImage, SITE.url).href],
+  location: {
+    '@type': 'Place',
+    name: event.data.venue,
+    ...(event.data.venueAddress ? { address: event.data.venueAddress } : {}),
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: SITE.fullName,
+    url: SITE.url,
+  },
+};
+---
+
+<BaseLayout
+  title={event.data.title}
+  description={event.data.description}
+  ogImage={ogImage}
+  ogType="article"
+  jsonLd={eventJsonLd}
+>
+  <article class="event-detail">
+    <div class="container-narrow">
+      <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <a href="/events/">イベント</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{event.data.edition ?? event.data.title}</span>
+      </nav>
+
+      <header class="event-header">
+        <div class="event-badges">
+          <span class:list={['pill pill-round', upcoming ? 'pill-green' : 'pill-white']}>
+            {upcoming ? '開催予定' : '開催済'}
+          </span>
+          {event.data.edition && <span class="pill pill-round pill-yellow">{event.data.edition}</span>}
+        </div>
+
+        <h1 class="event-title">{event.data.title}</h1>
+        <p class="event-lead">{event.data.description}</p>
+
+        {
+          event.data.tags.length > 0 && (
+            <div class="event-tags">
+              {event.data.tags.map((tag, i) => (
+                <span class:list={['pill', getPillColorClass(i)]}>{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      {
+        event.data.cover && (
+          <div class="card-framed event-cover-card">
+            <Image
+              src={event.data.cover}
+              alt={event.data.title}
+              width={1200}
+              height={630}
+              fetchpriority="high"
+              class="event-cover-img"
+            />
+          </div>
+        )
+      }
+
+      <section class="card event-meta-card" aria-label="イベント基本情報">
+        <dl class="event-meta-list">
+          <div>
+            <dt>日時</dt>
+            <dd>{formatEventDateTimeRange(event)}</dd>
+          </div>
+          <div>
+            <dt>会場</dt>
+            <dd>
+              <strong>{event.data.venue}</strong>
+              {event.data.venueAddress && <span class="meta-sub">{event.data.venueAddress}</span>}
+              {event.data.venueMapUrl && (
+                <a
+                  class="meta-map-link"
+                  href={event.data.venueMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google マップで開く ↗
+                </a>
+              )}
+            </dd>
+          </div>
+          {
+            event.data.fee && (
+              <div>
+                <dt>参加費</dt>
+                <dd>{event.data.fee}</dd>
+              </div>
+            )
+          }
+          {
+            event.data.capacity && (
+              <div>
+                <dt>定員</dt>
+                <dd>{event.data.capacity}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>ハッシュタグ</dt>
+            <dd class="meta-hashtags">
+              {event.data.hashtags.map((tag) => (
+                <a
+                  class="hashtag-link"
+                  href={`https://x.com/search?q=${encodeURIComponent(tag)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tag}
+                </a>
+              ))}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="event-cta-row">
+          {
+            event.data.connpassUrl && (
+              <a
+                class="btn btn-primary"
+                href={event.data.connpassUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {upcoming ? 'connpass で申し込む ↗' : 'connpass グループを見る ↗'}
+              </a>
+            )
+          }
+          {
+            event.data.bevyUrl && (
+              <a
+                class="btn btn-yellow"
+                href={event.data.bevyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GDG 公式 (Bevy) ↗
+              </a>
+            )
+          }
+          <a class="btn btn-dark" href={xShareUrl} target="_blank" rel="noopener noreferrer">
+            X でシェア ↗
+          </a>
+        </div>
+      </section>
+
+      <div class="card event-body-card">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+
+      <div class="event-footer-nav">
+        <a class="btn" href="/events/">← イベント一覧へ戻る</a>
+        <a class="btn btn-blue" href={SITE.links.x} target="_blank" rel="noopener noreferrer">
+          最新情報は X ({SITE.xHandle}) ↗
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .event-detail {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem) 3.5rem;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-subtle);
+    margin-block-end: 1.5rem;
+  }
+
+  .breadcrumbs a {
+    text-decoration: none;
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs a:hover {
+    text-decoration: underline;
+    color: var(--color-google-blue-dark);
+  }
+
+  .event-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .event-badges,
+  .event-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .event-title {
+    font-size: clamp(1.65rem, 3.8vw, 2.45rem);
+    font-weight: 900;
+    line-height: 1.28;
+  }
+
+  .event-lead {
+    font-size: 1rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .event-cover-card {
+    padding: 0.65rem;
+    margin-block-end: 1.75rem;
+    overflow: hidden;
+  }
+
+  .event-cover-img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    border-radius: calc(var(--radius-xl) - 10px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .event-meta-card {
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    margin-block-end: 1.75rem;
+    background: var(--color-surface);
+  }
+
+  .event-meta-list {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .event-meta-list > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem 1.25rem;
+    padding-block-end: 0.9rem;
+    border-block-end: 1.5px dashed var(--color-dot);
+    align-items: start;
+  }
+
+  .event-meta-list > div:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .event-meta-list dt {
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .event-meta-list dd {
+    margin: 0;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .meta-sub {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+  }
+
+  .meta-map-link {
+    align-self: flex-start;
+    color: var(--color-google-blue-dark);
+    font-weight: 800;
+    font-size: 0.86rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .meta-hashtags {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+
+  .hashtag-link {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-google-blue-dark);
+    text-decoration: none;
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+  }
+
+  .hashtag-link:hover {
+    background: var(--color-pastel-blue);
+  }
+
+  .event-cta-row {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.25rem;
+    border-block-start: var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .event-body-card {
+    padding: clamp(1.35rem, 3.5vw, 2.5rem);
+  }
+
+  .event-body-card :global(table) {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .event-footer-nav {
+    margin-block-start: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 600px) {
+    .event-meta-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+</style>

@@ -1,0 +1,380 @@
+---
+import GdgBracket from './GdgBracket.astro';
+import { SITE } from '../lib/events';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isEvents = pathname === '/events' || pathname.startsWith('/events/');
+const isAbout = pathname === '/about' || pathname.startsWith('/about/');
+---
+
+<div class="top-accent-strip" aria-hidden="true">
+  <span style="background: var(--color-google-blue);"></span>
+  <span style="background: var(--color-google-red);"></span>
+  <span style="background: var(--color-google-yellow);"></span>
+  <span style="background: var(--color-google-green);"></span>
+</div>
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner" data-header-inner>
+    <a class="site-logo" href="/">
+      <span class="site-logo-mark">
+        <GdgBracket width={26} height={15} />
+      </span>
+      <span class="site-logo-text">
+        GDG <span class="site-logo-oita">Oita</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="メインナビゲーション" data-site-nav>
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        data-menu-button
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+        <span>メニュー</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto" data-site-menu>
+        <li>
+          <a class="nav-link" href="/" aria-current={isHome ? 'page' : undefined}>ホーム</a>
+        </li>
+        <li>
+          <a class="nav-link" href="/events/" aria-current={isEvents ? 'page' : undefined}>イベント</a>
+        </li>
+        <li>
+          <a class="nav-link" href="/about/" aria-current={isAbout ? 'page' : undefined}>GDG Oita とは</a>
+        </li>
+        <li>
+          <a
+            class="nav-link nav-external"
+            href={SITE.links.x}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X ({SITE.xHandle})
+          </a>
+        </li>
+        <li>
+          <a
+            class="btn btn-primary btn-sm nav-cta"
+            href={SITE.links.connpass}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            connpass
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .top-accent-strip {
+    block-size: var(--accent-bar-height);
+    inline-size: 100%;
+    display: flex;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 60;
+  }
+
+  .top-accent-strip span {
+    flex: 1;
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: var(--accent-bar-height);
+    z-index: 50;
+    background: rgba(248, 249, 250, 0.92);
+    backdrop-filter: blur(10px);
+    border-block-end: var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 4rem;
+    padding-block: 0.55rem;
+  }
+
+  /* Keep natural width measurable for ResizeObserver */
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.32rem 0.95rem 0.32rem 0.65rem;
+    box-shadow: var(--shadow-xs);
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+  }
+
+  .site-logo-mark {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-logo-oita {
+    color: var(--color-google-blue);
+  }
+
+  .menu-button {
+    anchor-name: --menu-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-xs);
+    padding: 0.45rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .site-menu {
+    list-style: none;
+    padding: 0.85rem;
+    margin: 0;
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.75rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: 1rem;
+    inline-size: min(82dvw, 21rem);
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 6rem);
+    margin-block-start: 0.5rem;
+    overflow: auto;
+    background: var(--color-surface);
+    border: var(--border-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .site-menu:not(:is(:popover-open, .\:popover-open)) {
+    display: none;
+  }
+
+  .site-menu:is(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @supports not selector(:popover-open) {
+    .site-menu:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .site-menu::backdrop {
+    background: rgba(30, 30, 30, 0.25);
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid transparent;
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .nav-link:hover {
+    background: var(--color-bg);
+    border-color: var(--color-dot);
+  }
+
+  /* Current page indicated by fill + border + shadow (not color alone) */
+  .nav-link[aria-current='page'] {
+    background: var(--color-pastel-yellow);
+    border-color: var(--color-ink);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .nav-cta {
+    inline-size: 100%;
+    margin-block-start: 0.25rem;
+  }
+
+  /* Wide inline layout toggled by ResizeObserver */
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-wide .nav-link {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .site-header.is-wide .nav-cta {
+    inline-size: auto;
+    margin-block-start: 0;
+    margin-inline-start: 0.25rem;
+  }
+
+  /* Prevent transition flicker during layout measurement */
+  .site-header.is-measuring * {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header:not(.is-wide):not(.is-measuring) .site-menu[popover] {
+      transition:
+        opacity 150ms ease,
+        translate 150ms ease,
+        display 150ms,
+        overlay 150ms;
+      transition-behavior: allow-discrete;
+    }
+
+    .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .site-menu:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .site-header {
+      background: Canvas;
+    }
+
+    .nav-link[aria-current='page'] {
+      border: 2px solid Highlight;
+      box-shadow: none;
+    }
+  }
+</style>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const inner = document.querySelector<HTMLElement>('[data-header-inner]');
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const menu = document.querySelector<HTMLElement>('[data-site-menu]');
+
+  if (header && inner && nav && menu) {
+    let lastHeaderWidth = 0;
+
+    const syncLayout = (forceMeasure = false) => {
+      const currentWidth = header.getBoundingClientRect().width;
+      const isCurrentlyWide = header.classList.contains('is-wide');
+
+      // While collapsed, only remeasure when header has grown to avoid resize thrashing
+      if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastHeaderWidth) {
+        lastHeaderWidth = currentWidth;
+        return;
+      }
+
+      lastHeaderWidth = currentWidth;
+      const wasOpen = menu.matches(':popover-open');
+
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      menu.removeAttribute('popover');
+
+      const fits = inner.scrollWidth <= inner.clientWidth + 1;
+
+      if (fits) {
+        header.classList.add('is-wide');
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen && typeof menu.showPopover === 'function') {
+          try {
+            menu.showPopover();
+          } catch {
+            // Ignore if popover API is still initializing
+          }
+        }
+      }
+
+      // Commit final layout while transitions are disabled so closed popover never flashes
+      void menu.offsetWidth;
+
+      requestAnimationFrame(() => {
+        void menu.offsetWidth;
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    const observer = new ResizeObserver(() => syncLayout(false));
+    observer.observe(header);
+    observer.observe(nav);
+
+    syncLayout(true);
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => syncLayout(true));
+    }
+  }
+</script>
